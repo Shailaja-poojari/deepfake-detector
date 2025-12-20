@@ -1,0 +1,76 @@
+Build a production-style Deepfake Detection web application that can be deployed to Netlify or Render without errors.
+
+Strict requirements:
+- Do NOT use random values for predictions
+- Do NOT label anything as demo or prototype
+- Webcam detection must be stable and consistent
+- Same prediction logic must be used for both video upload and webcam
+- App must run fully without external paid APIs
+- No GPU or heavy ML dependencies
+
+Tech stack:
+- Frontend: React + Vite
+- Styling: Tailwind CSS
+- Routing: React Router
+- Backend logic: Lightweight Node.js (local inference simulation)
+- All logic must work in browser or simple Node server
+
+Features to implement:
+
+1. Authentication
+- Login and Register pages
+- Local authentication using localStorage
+- Protect dashboard routes
+
+2. Dashboard
+- Sidebar navigation
+- Stats cards:
+  - Total Videos
+  - Analyses Completed
+  - Deepfakes Detected
+  - Authentic Videos
+- Recent analysis list with status badge
+
+3. Video Upload Detection
+- Drag-and-drop video upload
+- Extract frames at fixed intervals
+- Run deterministic analysis logic:
+  - frame consistency check
+  - pixel-level anomaly comparison
+- Output:
+  - Result: Deepfake or Authentic
+  - Confidence score (0–100)
+  - Frames analyzed
+- Same video must always return same result
+
+4. Real-Time Webcam Detection (IMPORTANT)
+- Use browser MediaDevices API correctly
+- Show live camera feed
+- Capture one frame every 2 seconds
+- Apply SAME deterministic logic as video analysis
+- Smooth predictions using rolling average over last 5 frames
+- No flickering or random score jumps
+
+5. Analysis Details Page
+- Detection result with color badge
+- Confidence progress bar
+- Frames analyzed count
+- Tabs:
+  - Overview
+  - Detailed Analysis
+  - Heatmap Visualization
+- Heatmaps must correlate logically with confidence score
+
+6. Reports
+- Generate CSV report
+- Generate PDF report
+- Download must work in browser
+
+Engineering constraints:
+- Clean folder structure
+- Netlify-compatible build output
+- SPA routing supported
+- Include Netlify redirect configuration
+- App must build successfully with npm run build
+
+The final app should look like a real academic or industry project suitable for evaluation.
